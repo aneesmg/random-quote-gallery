@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 
-const ACCESS_KEY = 'U1xBMLIpb4Zy_Kog77i0fHllGnpRBmI6-ubxEEIiA58';
+const ACCESS_KEY = import.meta.env.VITE_UNSPLASH_ACCESS_KEY;
 const BASE_URL = 'https://api.unsplash.com/search/photos';
 
 const useUnsplash = (query) => {
