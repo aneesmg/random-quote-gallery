@@ -1,24 +1,20 @@
-import { useEffect, useCallback } from 'react';
+import { useEffect } from 'react';
 import { FiX, FiChevronLeft, FiChevronRight, FiDownload } from 'react-icons/fi';
 
 const Lightbox = ({ image, images, currentIndex, quotes, onClose, onPrev, onNext }) => {
-  const handleKeyDown = useCallback(
-    (e) => {
+  useEffect(() => {
+    const handleKey = (e) => {
       if (e.key === 'Escape') onClose();
       if (e.key === 'ArrowLeft') onPrev();
       if (e.key === 'ArrowRight') onNext();
-    },
-    [onClose, onPrev, onNext]
-  );
-
-  useEffect(() => {
-    document.addEventListener('keydown', handleKeyDown);
+    };
+    document.addEventListener('keydown', handleKey);
     document.body.style.overflow = 'hidden';
     return () => {
-      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('keydown', handleKey);
       document.body.style.overflow = '';
     };
-  }, [handleKeyDown]);
+  }, [onClose, onPrev, onNext]);
 
   const handleDownload = async () => {
     try {
@@ -32,7 +28,7 @@ const Lightbox = ({ image, images, currentIndex, quotes, onClose, onPrev, onNext
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-    } catch (err) {
+    } catch {
       window.open(image.urls.full, '_blank');
     }
   };
